@@ -22,16 +22,18 @@ jobs:
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
-      - name: Cari Folder Proyek & Build APK
+      - name: Ekstrak ZIP & Build APK
         run: |
+          if [ -f "jarothasu-Pro-v3.zip" ]; then
+            unzip -o jarothasu-Pro-v3.zip
+          fi
           BUILD_FILE=$(find . -maxdepth 3 -name "settings.gradle" | head -n 1)
           if [ -z "$BUILD_FILE" ]; then
-            echo "ERROR: File settings.gradle tidak ditemukan di repositori!"
+            echo "ERROR: File settings.gradle tidak ditemukan!"
             ls -la
             exit 1
           fi
           PROJECT_DIR=$(dirname "$BUILD_FILE")
-          echo "Proyek ditemukan di folder: $PROJECT_DIR"
           cd "$PROJECT_DIR"
           gradle wrapper --gradle-version 8.5
           chmod +x gradlew
