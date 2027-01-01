@@ -24,8 +24,9 @@ jobs:
 
       - name: Ekstrak ZIP & Build APK
         run: |
-          if [ -f "jarothasu-Pro-v3.zip" ]; then
-            unzip -o jarothasu-Pro-v3.zip
+          ZIP_FILE=$(ls *.zip 2>/dev/null | head -n 1)
+          if [ -n "$ZIP_FILE" ]; then
+            unzip -o "$ZIP_FILE"
           fi
           BUILD_FILE=$(find . -maxdepth 3 -name "settings.gradle" | head -n 1)
           if [ -z "$BUILD_FILE" ]; then
@@ -44,5 +45,5 @@ jobs:
       - name: Upload File APK
         uses: actions/upload-artifact@v4
         with:
-          name: Jarothasu-Pro-APK
+          name: Jarothasu-Pro-v4-APK
           path: output_apk/jarothasu.apk
